@@ -1,0 +1,10 @@
+# Never upload secrets or local-only folders.
+.env
+.env.*
+!.env.example
+node_modules
+.next
+out
+design-backups
+.claude
+*.tsbuildinfo

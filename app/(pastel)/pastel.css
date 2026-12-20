@@ -1,0 +1,607 @@
+@import "tailwindcss";
+
+/* Pastel — a dreamy, illustrated mode. Text stays high-contrast plum on cream. */
+
+:root {
+  color-scheme: light;
+  /* Mochi's World palette — bright, happy, never washed out. */
+  --pink: #ffb8d2; /* cotton candy */
+  --lavender: #dccbff;
+  --sky: #bde6ff;
+  --lemon: #fff0a8;
+  --peach: #ffcdb8;
+  --mint: #bcefd9;
+  --bubblegum: #ffaed0;
+  --cream: #fffdf7;
+  --ink: #40344f; /* deep plum */
+  --ink-soft: #3e3350;
+  --ink-faint: #564a69;
+  --hot: #f25c96;
+  --rose: #d6457f;
+  --violet: #7c5cd6;
+  --line: rgb(64 52 79 / 0.1);
+  --line-strong: rgb(64 52 79 / 0.2);
+}
+
+@theme inline {
+  --color-pink: var(--pink);
+  --color-lavender: var(--lavender);
+  --color-sky: var(--sky);
+  --color-blue: var(--sky);
+  --color-lemon: var(--lemon);
+  --color-butter: var(--lemon);
+  --color-peach: var(--peach);
+  --color-mint: var(--mint);
+  --color-bubblegum: var(--bubblegum);
+  --color-cream: var(--cream);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-hot: var(--hot);
+  --color-rose: var(--rose);
+  --color-violet: var(--violet);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  /* Aliases used by the shared design-mode switch. */
+  --color-fg: var(--ink);
+  --color-ink-950: var(--cream);
+  --color-muted: var(--ink-soft);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fredoka), var(--font-jakarta), ui-rounded, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-mono: ui-monospace, "SF Mono", Consolas, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: var(--lavender);
+  color: var(--ink);
+}
+:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+section[id] {
+  scroll-margin-top: 96px;
+}
+
+/* Dreamy, slowly drifting page wash. */
+.dream-bg {
+  background:
+    radial-gradient(40% 35% at 12% 8%, rgb(255 184 210 / 0.55), transparent 70%),
+    radial-gradient(35% 30% at 88% 12%, rgb(189 230 255 / 0.7), transparent 70%),
+    radial-gradient(40% 35% at 72% 58%, rgb(220 203 255 / 0.5), transparent 70%),
+    radial-gradient(35% 30% at 8% 72%, rgb(188 239 217 / 0.55), transparent 70%),
+    radial-gradient(30% 25% at 45% 95%, rgb(255 240 168 / 0.5), transparent 70%),
+    var(--cream);
+  background-size: 140% 140%;
+  animation: drift 26s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  from {
+    background-position: 0% 0%;
+  }
+  to {
+    background-position: 100% 60%;
+  }
+}
+
+.glass {
+  background: rgb(255 253 247 / 0.75);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border: 1px solid rgb(255 255 255 / 0.8);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.9) inset,
+    0 12px 40px -18px rgb(64 52 79 / 0.25);
+}
+.soft-shadow {
+  box-shadow: 0 18px 50px -24px rgb(64 52 79 / 0.28);
+}
+.paper {
+  background-color: #fffdf7;
+  background-image: linear-gradient(rgb(64 52 79 / 0.045) 1px, transparent 1px);
+  background-size: 100% 30px;
+}
+.grid-paper {
+  background-color: #fffdf7;
+  background-image:
+    linear-gradient(rgb(124 92 214 / 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(124 92 214 / 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.tape {
+  position: absolute;
+  height: 22px;
+  width: 84px;
+  background: rgb(255 240 168 / 0.9);
+  border-left: 1px dashed rgb(64 52 79 / 0.12);
+  border-right: 1px dashed rgb(64 52 79 / 0.12);
+}
+
+/* Floating decorations. */
+.float-a {
+  animation: float-a 7s ease-in-out infinite;
+}
+.float-b {
+  animation: float-b 9s ease-in-out infinite;
+}
+.twinkle {
+  animation: twinkle 3.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes float-a {
+  50% {
+    transform: translateY(-12px) rotate(4deg);
+  }
+}
+@keyframes float-b {
+  50% {
+    transform: translateY(10px) rotate(-5deg);
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+/* ---- Mochi the bunny ---- */
+.mochi-body {
+  animation: bob 2.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.mochi-walking .mochi-body {
+  animation: hop 0.42s ease-in-out infinite;
+}
+.mochi-eye {
+  animation: blink 5s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.mochi-ear-l,
+.mochi-ear-r {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.mochi-ear-l {
+  animation: ear-l 6s ease-in-out infinite;
+}
+.mochi-ear-r {
+  animation: ear-r 6s ease-in-out infinite 0.4s;
+}
+.mochi-foot-l,
+.mochi-foot-r {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.mochi-walking .mochi-foot-l {
+  animation: step 0.42s ease-in-out infinite;
+}
+.mochi-walking .mochi-foot-r {
+  animation: step 0.42s ease-in-out infinite 0.21s;
+}
+.mochi-paw {
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+}
+.mochi-waving .mochi-paw {
+  animation: wave 0.9s ease-in-out infinite;
+}
+.mochi-shadow {
+  animation: shadow 2.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-3px) scaleY(1.02);
+  }
+}
+@keyframes hop {
+  0%,
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+  40% {
+    transform: translateY(-7px) scaleY(1.03);
+  }
+  80% {
+    transform: translateY(0) scaleY(0.96);
+  }
+}
+@keyframes blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes ear-l {
+  0%,
+  80%,
+  100% {
+    transform: rotate(0deg);
+  }
+  85% {
+    transform: rotate(-12deg);
+  }
+  90% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes ear-r {
+  0%,
+  70%,
+  100% {
+    transform: rotate(0deg);
+  }
+  76% {
+    transform: rotate(10deg);
+  }
+  82% {
+    transform: rotate(-3deg);
+  }
+}
+@keyframes step {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+@keyframes wave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-35deg);
+  }
+}
+@keyframes shadow {
+  50% {
+    transform: scaleX(0.85);
+    opacity: 0.5;
+  }
+}
+
+/* Cursor sparkles. */
+.sparkle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 60;
+  line-height: 0;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 0 3px rgb(255 255 255 / 0.9));
+  animation: sparkle 1.1s ease-out forwards;
+}
+@keyframes sparkle {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 22px)) scale(0.2) rotate(120deg);
+  }
+}
+
+/* Typing caret. */
+.caret {
+  animation: caret 1s steps(1) infinite;
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Research diagram connectors. */
+.flow-dash {
+  stroke-dasharray: 4 6;
+  animation: flow 1.4s linear infinite;
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+/* Simple route preview drawing. */
+.draw-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 2.6s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
+}
+@keyframes draw {
+  0%,
+  10% {
+    stroke-dashoffset: 1;
+  }
+  80%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+.pulse-soft {
+  animation: pulse-soft 2.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes pulse-soft {
+  50% {
+    transform: scale(1.12);
+    opacity: 0.75;
+  }
+}
+.wave-line {
+  animation: wave-x 4s linear infinite;
+}
+@keyframes wave-x {
+  to {
+    transform: translateX(-60px);
+  }
+}
+
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* ---- Mochi moods ---- */
+.mochi-mood-excited .mochi-body {
+  animation: jump 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) infinite;
+}
+.mochi-mood-laughing .mochi-body {
+  animation: giggle 0.32s ease-in-out infinite;
+}
+.mochi-mood-surprised .mochi-body {
+  animation: pop 0.5s cubic-bezier(0.3, 1.8, 0.5, 1) 1;
+}
+.mochi-mood-sleepy .mochi-body {
+  animation: breathe 3.6s ease-in-out infinite;
+}
+.mochi-mood-sleepy .mochi-ear-l {
+  animation: none;
+  transform: rotate(-24deg);
+}
+.mochi-mood-sleepy .mochi-ear-r {
+  animation: none;
+  transform: rotate(20deg);
+}
+.mochi-mood-thinking .mochi-body {
+  animation: tilt 2.4s ease-in-out infinite;
+}
+.mochi-chin-paw {
+  transform: translate(10px, -8px);
+}
+.mochi-zz text {
+  animation: zz 2.4s ease-in-out infinite;
+}
+.mochi-zz text + text {
+  animation-delay: 0.6s;
+}
+.mochi-think-dots circle {
+  animation: dot 1.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.mochi-think-dots circle:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.mochi-think-dots circle:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.mochi-sparks path {
+  animation: twinkle 0.9s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes jump {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  15% {
+    transform: translateY(0) scale(1.06, 0.92);
+  }
+  45% {
+    transform: translateY(-9px) scale(0.96, 1.05);
+  }
+}
+@keyframes giggle {
+  0%,
+  100% {
+    transform: rotate(-3deg) translateY(0);
+  }
+  50% {
+    transform: rotate(3deg) translateY(-2px);
+  }
+}
+@keyframes pop {
+  30% {
+    transform: scale(1.12, 0.9) translateY(-6px);
+  }
+}
+@keyframes breathe {
+  50% {
+    transform: scale(1.03, 0.97);
+  }
+}
+@keyframes tilt {
+  50% {
+    transform: rotate(-5deg);
+  }
+}
+@keyframes zz {
+  0% {
+    opacity: 0;
+    transform: translate(0, 4px);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(6px, -10px);
+  }
+}
+@keyframes dot {
+  50% {
+    transform: scale(1.3);
+    opacity: 0.6;
+  }
+}
+
+/* Confetti burst around Mochi. */
+.confetti {
+  position: absolute;
+  width: 8px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1.5px solid var(--ink);
+  animation: confetti 0.95s cubic-bezier(0.2, 0.7, 0.4, 1) forwards;
+}
+@keyframes confetti {
+  from {
+    transform: translate(0, 0) rotate(0);
+    opacity: 1;
+  }
+  to {
+    transform: translate(var(--dx), var(--dy)) rotate(var(--rot));
+    opacity: 0;
+  }
+}
+
+/* Chat typing dots. */
+.typing {
+  display: inline-flex;
+  gap: 4px;
+}
+.typing i {
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--ink);
+  animation: typing 1s ease-in-out infinite;
+}
+.typing i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.typing i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes typing {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  30% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+/* Bouncy, chunky buttons. */
+.btn-bounce {
+  transition:
+    transform 0.25s cubic-bezier(0.3, 1.8, 0.5, 1),
+    box-shadow 0.2s;
+}
+.btn-bounce:hover {
+  transform: translate(-2px, -3px);
+}
+.btn-bounce:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+/* Loader (first page view of a visit only). */
+.loaded .loader {
+  display: none;
+}
+.loader {
+  animation: loader-out 0.5s ease 0.9s forwards;
+}
+@keyframes loader-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Professional mode: calmer page, Mochi stays quiet. */
+[data-pro="on"] .dream-bg,
+[data-pro="on"] .float-a,
+[data-pro="on"] .float-b,
+[data-pro="on"] .twinkle,
+[data-pro="on"] .pulse-soft,
+[data-pro="on"] .wave-line,
+[data-pro="on"] .flow-dash {
+  animation: none !important;
+}
+[data-pro="on"] .decor,
+[data-pro="on"] .sparkle {
+  display: none !important;
+}
+[data-pro="on"] .mochi-body,
+[data-pro="on"] .mochi-ear-l,
+[data-pro="on"] .mochi-ear-r {
+  animation-duration: 6s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .draw-path {
+    stroke-dashoffset: 0;
+  }
+  .loader {
+    display: none;
+  }
+  .confetti {
+    display: none;
+  }
+}
+
+/* The hero's own Mochi: visible unless the walking guide is standing in the hero. */
+.hero-mochi {
+  transition: opacity 0.35s ease;
+}
+html[data-mochi-at="spot:home"] .hero-mochi {
+  opacity: 0;
+  pointer-events: none;
+}

@@ -1,0 +1,315 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink-950: #08090d;
+  --color-ink-900: #0c0e14;
+  --color-ink-850: #10131b;
+  --color-ink-800: #151925;
+  --color-ink-700: #1e2330;
+  --color-fg: #f5f7fa;
+  --color-muted: #9299a8;
+  --color-subtle: #7a8191;
+  --color-line: rgb(245 247 250 / 0.08);
+  --color-line-strong: rgb(245 247 250 / 0.15);
+  --color-cyan: #00f5ff;
+  --color-violet: #a855f7;
+  --color-acid: #b6ff5c;
+  --color-accent: #00f5ff;
+  --color-live: #b6ff5c;
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), var(--font-body), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-code), ui-monospace, SFMono-Regular, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-ink-950);
+    color: var(--color-fg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    background: var(--color-ink-950);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+  ::selection {
+    background: rgb(0 245 255 / 0.28);
+    color: #fff;
+  }
+  section[id] {
+    scroll-margin-top: 88px;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+.container-x {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+@media (min-width: 768px) {
+  .container-x {
+    padding-inline: 40px;
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+.text-pretty {
+  text-wrap: pretty;
+}
+
+/* Cyan → violet word highlight. Used sparingly on a few words, never whole headings. */
+@utility text-gradient {
+  background: linear-gradient(100deg, #00f5ff 0%, #6fb6ff 45%, #a855f7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Selective glass: nav, a few panels. */
+.glass {
+  background: rgb(16 19 27 / 0.62);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+}
+
+/* Fine technical grid, used inside panels and project art. */
+.hairline-grid {
+  background-image:
+    linear-gradient(to right, rgb(245 247 250 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(245 247 250 / 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Corner brackets: a hairline HUD frame drawn with four gradients. */
+.brackets {
+  --b: rgb(0 245 255 / 0.55);
+  background:
+    linear-gradient(var(--b), var(--b)) top left / 14px 1px no-repeat,
+    linear-gradient(var(--b), var(--b)) top left / 1px 14px no-repeat,
+    linear-gradient(var(--b), var(--b)) top right / 14px 1px no-repeat,
+    linear-gradient(var(--b), var(--b)) top right / 1px 14px no-repeat,
+    linear-gradient(var(--b), var(--b)) bottom left / 14px 1px no-repeat,
+    linear-gradient(var(--b), var(--b)) bottom left / 1px 14px no-repeat,
+    linear-gradient(var(--b), var(--b)) bottom right / 14px 1px no-repeat,
+    linear-gradient(var(--b), var(--b)) bottom right / 1px 14px no-repeat;
+}
+
+/* ——— Page background ——— */
+@keyframes grid-drift {
+  from {
+    background-position: 0 0, 0 0;
+  }
+  to {
+    background-position: 64px 64px, 64px 64px;
+  }
+}
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(245 247 250 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(245 247 250 / 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  animation: grid-drift 24s linear infinite;
+}
+@keyframes caret {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+.anim-caret {
+  animation: caret 1s steps(1) infinite;
+}
+@keyframes scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+.anim-scan {
+  animation: scan 6s linear infinite;
+}
+
+/* ——— Project visual animations ——— */
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes spin-rev {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: var(--len, 1000);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes sweep-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(var(--sweep, 480px));
+  }
+}
+@keyframes sweep-y {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  10%,
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(var(--sweep, 320px));
+    opacity: 0;
+  }
+}
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes ping-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+.anim-spin {
+  animation: spin-slow 60s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.anim-spin-rev {
+  animation: spin-rev 80s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.anim-draw {
+  stroke-dasharray: var(--len, 1000);
+  animation: draw 3.2s var(--ease-out-expo) both;
+}
+.anim-draw-loop {
+  stroke-dasharray: var(--len, 1000);
+  animation: draw 4.5s var(--ease-out-expo) infinite;
+}
+.anim-float {
+  animation: float-y 6s ease-in-out infinite;
+}
+.anim-sweep-x {
+  animation: sweep-x 7s linear infinite;
+}
+.anim-sweep-y {
+  animation: sweep-y 4.5s ease-in-out infinite;
+}
+.anim-pulse {
+  animation: pulse-soft 2.8s ease-in-out infinite;
+}
+.anim-ping {
+  animation: ping-ring 2.4s var(--ease-out-expo) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.anim-dash {
+  stroke-dasharray: 4 6;
+  animation: dash-flow 1.1s linear infinite;
+}
+
+/* Visuals only animate while on screen (toggled via data-active). */
+[data-active="false"] .anim-spin,
+[data-active="false"] .anim-spin-rev,
+[data-active="false"] .anim-draw-loop,
+[data-active="false"] .anim-float,
+[data-active="false"] .anim-sweep-x,
+[data-active="false"] .anim-sweep-y,
+[data-active="false"] .anim-pulse,
+[data-active="false"] .anim-ping,
+[data-active="false"] .anim-dash {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-spin,
+  .anim-spin-rev,
+  .anim-draw,
+  .anim-draw-loop,
+  .anim-float,
+  .anim-sweep-x,
+  .anim-sweep-y,
+  .anim-pulse,
+  .anim-ping,
+  .anim-dash {
+    animation: none !important;
+  }
+  .anim-draw,
+  .anim-draw-loop {
+    stroke-dasharray: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-grid,
+  .anim-caret,
+  .anim-scan {
+    animation: none !important;
+  }
+}
