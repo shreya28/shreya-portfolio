@@ -268,6 +268,7 @@ export const pastelNav = [
 
 /** Pastel identity per project (by id from content/site.ts). */
 export const projectTints: Record<string, { bg: string; ink: string; label: string }> = {
+  foodverse: { bg: "#FFD9B8", ink: "#A04A12", label: "Agentic AI · Live" },
   smartroute: { bg: "#BDE6FF", ink: "#2C6494", label: "Research · Featured" },
   careerflow: { bg: "#DCCBFF", ink: "#5E43A8", label: "Live product" },
   bondly: { bg: "#FFB8D2", ink: "#A43868", label: "Android" },

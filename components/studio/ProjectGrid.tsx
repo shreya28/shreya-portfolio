@@ -118,7 +118,7 @@ function ProjectCard({ project: p, featured, delay }: { project: Project; featur
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
             <h3 className={`font-semibold tracking-tight ${featured ? "text-3xl" : "text-xl"}`}>{p.name}</h3>
-            {featured && <Chip tone="accent">Research project</Chip>}
+            {featured && <Chip tone="accent">{p.id === "smartroute" ? "Research project" : "Featured project"}</Chip>}
           </div>
           <p className="mt-2 text-pretty leading-relaxed text-muted">{p.description}</p>
           {p.approach && <p className="mt-3 text-pretty text-sm leading-relaxed text-subtle">{p.approach}</p>}
@@ -158,6 +158,16 @@ function ProjectCard({ project: p, featured, delay }: { project: Project; featur
                   className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-fg px-3.5 text-sm font-medium text-bg"
                 >
                   Live demo <ArrowUpRight className="size-4" />
+                </a>
+              )}
+              {p.demo && (
+                <a
+                  href={p.demo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line-strong px-3.5 text-sm font-medium hover:bg-surface-2"
+                >
+                  Demo video <ArrowUpRight className="size-4" />
                 </a>
               )}
               {p.github && (

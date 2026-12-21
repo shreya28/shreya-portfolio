@@ -135,6 +135,16 @@ export function ProjectModal({ project, onClose }: { project: Project | null; on
                       Live demo <ArrowUpRight className="size-4" aria-hidden />
                     </a>
                   )}
+                  {project.demo && (
+                    <a
+                      href={project.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-11 items-center gap-2 rounded-full border border-line-strong px-5 text-sm font-medium text-fg transition-colors hover:bg-white/[0.05]"
+                    >
+                      Demo video <ArrowUpRight className="size-4" aria-hidden />
+                    </a>
+                  )}
                   {project.github && (
                     <a
                       href={project.github}

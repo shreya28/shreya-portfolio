@@ -22,6 +22,17 @@ function Links({ project }: { project: Project }) {
           <span className="sr-only">(opens in a new tab)</span>
         </a>
       )}
+      {project.demo && (
+        <a
+          href={project.demo}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex h-10 items-center gap-2 rounded-lg border border-line-strong px-4 text-[13px] font-medium text-fg transition-colors duration-300 hover:border-cyan/50"
+        >
+          Demo video <ArrowUpRight className="size-3.5" aria-hidden />
+          <span className="sr-only">(opens in a new tab)</span>
+        </a>
+      )}
       {project.github && (
         <a
           href={project.github}
@@ -146,7 +157,7 @@ export function ProjectCard({ project, index, layout }: { project: Project; inde
             <Art project={project} number={index} className="aspect-[4/3] lg:col-span-7 lg:aspect-auto lg:min-h-[560px]" />
             <div className="flex flex-col gap-8 p-2 lg:col-span-5 lg:py-4 lg:pr-2">
               <span className="w-fit rounded-md border border-cyan/30 bg-cyan/[0.06] px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-[0.16em] text-cyan">
-                Featured · Research project
+                {project.id === "smartroute" ? "Featured · Research project" : "Featured project"}
               </span>
               <div id={`p-${project.id}`}>
                 <Title project={project} index={index} big />

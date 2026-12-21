@@ -457,6 +457,41 @@ function Session() {
   );
 }
 
+/* ——— FoodVerse: specialised agents feeding one ranked plan ——— */
+function Food() {
+  const cx = W / 2;
+  const cy = H / 2 + 10;
+  const agents = ["TASTE", "BUDGET", "DISCOVERY", "LIVE MENUS", "AVAILABILITY", "NUTRITION", "LAST CALL", "PLANNING"];
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="h-full w-full" aria-hidden>
+      <defs>
+        <radialGradient id="f-glow">
+          <stop offset="0%" stopColor="#FF8A3D" stopOpacity="0.3" />
+          <stop offset="100%" stopColor="#FF8A3D" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <circle cx={cx} cy={cy} r="190" fill="url(#f-glow)" />
+      {agents.map((a, i) => {
+        const ang = (Math.PI * 2 * i) / agents.length - Math.PI / 2;
+        const x = cx + Math.cos(ang) * 170;
+        const y = cy + Math.sin(ang) * 150;
+        return (
+          <g key={a}>
+            <line x1={cx} y1={cy} x2={x} y2={y} stroke="rgba(255,138,61,0.35)" strokeDasharray="3 6" className="anim-dash" />
+            <circle cx={x} cy={y} r="7" fill="#0B0D11" stroke="#FFB27A" strokeWidth="1.6" />
+            <Label x={x} y={y + (y > cy ? 24 : -14)} anchor="middle" fill="rgba(236,238,242,0.75)">{a}</Label>
+          </g>
+        );
+      })}
+      <circle cx={cx} cy={cy} r="44" fill="rgba(10,12,16,0.9)" stroke="#FF8A3D" strokeWidth="1.8" />
+      <circle cx={cx} cy={cy} r="56" fill="none" stroke="#FF8A3D" strokeOpacity="0.5" className="anim-ping" />
+      <Label x={cx} y={cy - 2} anchor="middle" fill="#FFD3B0">RAG +</Label>
+      <Label x={cx} y={cy + 14} anchor="middle" fill="#FFD3B0">RANKER</Label>
+      <Label x={24} y={H - 22}>AGENTS → HYBRID RAG → ML RANKING</Label>
+    </svg>
+  );
+}
+
 const map: Record<ProjectVisual, () => React.JSX.Element> = {
   bondly: Bondly,
   career: Career,
@@ -465,6 +500,7 @@ const map: Record<ProjectVisual, () => React.JSX.Element> = {
   zolra: Zolra,
   twin: Twin,
   diet: Diet,
+  food: Food,
 };
 
 export function ProjectArt({ kind }: { kind: ProjectVisual }) {

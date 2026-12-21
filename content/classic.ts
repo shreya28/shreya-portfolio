@@ -132,7 +132,7 @@ export const experience: Experience[] = [
   },
 ];
 
-export type ProjectVisual = "bondly" | "career" | "route" | "session" | "zolra" | "twin" | "diet";
+export type ProjectVisual = "bondly" | "career" | "route" | "session" | "zolra" | "twin" | "diet" | "food";
 
 export type Project = {
   id: string;
@@ -147,9 +147,29 @@ export type Project = {
   highlights?: string[];
   github?: string;
   live?: string;
+  demo?: string;
 };
 
 export const projects: Project[] = [
+  {
+    id: "foodverse",
+    name: "FoodVerse",
+    category: "Agentic AI",
+    description:
+      "An agentic AI food companion for college students that plans what to eat around budget, taste, nutrition and what is open nearby.",
+    focus: ["Agentic AI", "RAG", "Machine Learning", "Full-Stack"],
+    accent: "#FF8A3D",
+    visual: "food",
+    stack: ["Python", "FastAPI", "Next.js", "TypeScript", "PostgreSQL (Neon)", "Gemini API", "Groq", "scikit-learn", "Vercel"],
+    highlights: [
+      "Eight specialised agents (taste profile, budget, discovery, live menus, availability, nutrition, last-call deals, experience planning) run by an orchestrator per request.",
+      "Hybrid RAG: keyword search plus 768-dimension Gemini embeddings, merged with reciprocal rank fusion.",
+      "scikit-learn models: a hybrid recommender, a HistGradientBoosting demand forecast and a budget forecast feeding one ranking score.",
+      "FastAPI back end, Next.js front end, PostgreSQL on Neon, deployed on Vercel.",
+    ],
+    live: "https://foodverse-beige-mu.vercel.app",
+    demo: "https://drive.google.com/file/d/1OXxKPxntMSLTXQZwSzvcGtdnQZwgH1JC/view?usp=sharing",
+  },
   {
     id: "bondly",
     name: "BONDLY",

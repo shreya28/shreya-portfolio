@@ -81,6 +81,11 @@ function Chapter({ project, index, onOpen }: { project: Project; index: number; 
               Live demo <ArrowUpRight className="size-4" aria-hidden />
             </a>
           )}
+          {project.demo && (
+            <a href={project.demo} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-[14px] text-muted transition-colors hover:text-fg">
+              Demo video <ArrowUpRight className="size-4" aria-hidden />
+            </a>
+          )}
         </div>
       </Reveal>
     </article>

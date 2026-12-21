@@ -7,6 +7,8 @@ const INK = "#40344F";
 
 export function ProjectPreview({ id }: { id: string }) {
   switch (id) {
+    case "foodverse":
+      return <FoodPreview />;
     case "smartroute":
       return <RoutePreview />;
     case "careerflow":
@@ -220,6 +222,38 @@ function ZolraPreview() {
           <rect key={i} x="16" y={38 + i * 16} width="48" height="8" rx="4" fill="#DCCBFF" opacity={0.9 - i * 0.2} />
         ))}
       </g>
+    </svg>
+  );
+}
+
+function FoodPreview() {
+  const agents = ["Taste", "Budget", "Nutrition", "Nearby"];
+  return (
+    <svg viewBox="0 0 400 200" className="h-full w-full" aria-hidden>
+      <rect width="400" height="200" fill="#FFF3E8" />
+      <text x="22" y="22" fontSize="11" fontWeight="700" fill={INK} opacity="0.55" fontFamily="ui-sans-serif">
+        AGENTS · RAG · RANKED PICKS
+      </text>
+      {agents.map((a, i) => (
+        <g key={a} transform={`translate(30 ${40 + i * 38})`}><g className={i % 2 ? "float-a" : undefined}>
+          <rect width="92" height="28" rx="14" fill="#fff" stroke={INK} strokeOpacity="0.25" />
+          <circle cx="16" cy="14" r="6" fill="#FFB27A" />
+          <text x="28" y="18" fontSize="10.5" fontWeight="600" fill={INK} fontFamily="ui-sans-serif">{a}</text>
+          <path d={`M92 14 C 130 14, 130 ${84 - i * 38}, 160 ${84 - i * 38}`} fill="none" stroke="#FF8A3D" strokeOpacity="0.6" strokeWidth="2" pathLength={1} className="draw-path" />
+        </g></g>
+      ))}
+      <g transform="translate(190 96)">
+        <circle r="26" fill="#FF8A3D" className="pulse-soft" />
+        <text y="4" textAnchor="middle" fontSize="10" fontWeight="700" fill="#fff" fontFamily="ui-sans-serif">Plan</text>
+      </g>
+      {[0, 1, 2].map((i) => (
+        <g key={i} transform={`translate(250 ${46 + i * 44})`}>
+          <rect width="120" height="34" rx="10" fill="#fff" stroke={INK} strokeOpacity={i === 0 ? 0.8 : 0.2} strokeWidth={i === 0 ? 2 : 1} />
+          <rect x="12" y="10" width={70 - i * 14} height="6" rx="3" fill={INK} opacity="0.6" />
+          <rect x="12" y="20" width="44" height="5" rx="2.5" fill="#FFB27A" />
+          <text x="108" y="22" textAnchor="end" fontSize="10" fontWeight="700" fill="#A04A12" fontFamily="ui-sans-serif">#{i + 1}</text>
+        </g>
+      ))}
     </svg>
   );
 }

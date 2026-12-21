@@ -189,6 +189,11 @@ function ProjectCard({ project: p, featured, index }: { project: Project; featur
                   Live demo <ArrowUpRight className="size-4" />
                 </a>
               )}
+              {p.demo && (
+                <a href={p.demo} target="_blank" rel="noopener noreferrer" className="btn-bounce inline-flex h-11 items-center gap-1.5 rounded-full border-2 border-ink bg-white px-5 text-sm font-semibold">
+                  Demo video <ArrowUpRight className="size-4" />
+                </a>
+              )}
               {p.github && (
                 <a href={p.github} target="_blank" rel="noopener noreferrer" className="btn-bounce inline-flex h-11 items-center gap-1.5 rounded-full border-2 border-ink bg-white px-5 text-sm font-semibold">
                   <GithubIcon className="size-4" /> GitHub

@@ -191,7 +191,7 @@ export const experience: Experience[] = [
   },
 ];
 
-export type ProjectVisual = "bondly" | "career" | "route" | "session" | "zolra" | "twin" | "diet";
+export type ProjectVisual = "bondly" | "career" | "route" | "session" | "zolra" | "twin" | "diet" | "food";
 
 export type Project = {
   id: string;
@@ -209,10 +209,32 @@ export type Project = {
   /** Only real URLs. Leave empty and the button is not shown. */
   github?: string;
   live?: string;
+  /** Recorded walkthrough of the product. */
+  demo?: string;
 };
 
-/** Featured, in display order. SmartRoute AI leads and gets the largest treatment. */
+/** Featured, in display order. FoodVerse leads and gets the largest treatment. */
 export const projects: Project[] = [
+  {
+    id: "foodverse",
+    name: "FoodVerse",
+    category: "AI / Agentic AI / RAG / Full Stack",
+    description:
+      "An agentic AI food companion for college students that plans what to eat around budget, taste, nutrition and what is open nearby.",
+    approach:
+      "A FastAPI back end runs eight specialised agents over a hybrid RAG layer and three scikit-learn models; a Next.js front end; PostgreSQL on Neon; Gemini and Groq LLMs; deployed on Vercel.",
+    accent: "#FF8A3D",
+    visual: "food",
+    stack: ["Python", "FastAPI", "Next.js", "TypeScript", "PostgreSQL", "RAG", "Gemini API", "Groq", "scikit-learn", "Vercel"],
+    features: [
+      "Eight specialised agents (taste profile, budget, discovery, live menus, availability, nutrition, last-call deals, experience planning) that an orchestrator runs per request.",
+      "Hybrid RAG: keyword search plus 768-dimension Gemini embeddings, merged with reciprocal rank fusion, so answers cite real menu and policy data.",
+      "scikit-learn models: a hybrid recommender, a HistGradientBoosting demand forecast and a budget forecast that feed one ranking score.",
+      "Pocket budget tracker, NutriLens nutrition view and data pipelines on scheduled Postgres jobs.",
+    ],
+    live: "https://foodverse-beige-mu.vercel.app",
+    demo: "https://drive.google.com/file/d/1OXxKPxntMSLTXQZwSzvcGtdnQZwgH1JC/view?usp=sharing",
+  },
   {
     id: "smartroute",
     name: "SmartRoute AI",

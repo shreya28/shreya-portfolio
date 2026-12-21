@@ -39,7 +39,7 @@ export function portfolioFacts(): string {
     if (p.approach) push(`How it is built: ${p.approach}`);
     if (p.features?.length) push(`Features: ${p.features.join(" ")}`);
     if (p.stack?.length) push(`Stack: ${p.stack.join(", ")}`);
-    push(`Links: ${[p.live && `live demo ${p.live}`, p.github && `source ${p.github}`].filter(Boolean).join(", ") || "none public yet"}`);
+    push(`Links: ${[p.live && `live demo ${p.live}`, p.demo && `demo video ${p.demo}`, p.github && `source ${p.github}`].filter(Boolean).join(", ") || "none public yet"}`);
     if (!p.approach && !p.features?.length) push(`Architecture and feature details: not documented on the portfolio yet.`);
   }
   for (const m of moreProjects) push(`### ${m.name} (${m.category}) — ${m.description}${m.href ? ` Source: ${m.href}` : ""}`);

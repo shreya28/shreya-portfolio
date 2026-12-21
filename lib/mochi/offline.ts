@@ -19,7 +19,7 @@ function describeProject(id: string) {
   if (p.features?.length) parts.push(p.features.map((f) => `- ${f}`).join("\n"));
   if (p.stack?.length) parts.push(`Stack: ${p.stack.join(", ")}.`);
   if (!p.approach && !p.features?.length) parts.push("The deeper architecture isn't documented on the portfolio yet, so I won't make it up.");
-  const links = [p.live && `Live demo: ${p.live}`, p.github && `Source: ${p.github}`].filter(Boolean);
+  const links = [p.live && `Live demo: ${p.live}`, p.demo && `Demo video: ${p.demo}`, p.github && `Source: ${p.github}`].filter(Boolean);
   if (links.length) parts.push(links.join("\n"));
   return parts.join("\n\n");
 }
